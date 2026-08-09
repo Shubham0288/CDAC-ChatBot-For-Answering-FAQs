@@ -1,10 +1,3 @@
-from utils import (
-    clean_response,
-    format_sources,
-    build_prompt,
-    is_greeting,
-    greeting_response
-)
 import streamlit as st
 from rag import ask_question
 
@@ -101,9 +94,9 @@ for message in st.session_state.messages:
 
 # ---------------- USER INPUT ---------------- #
 
-prompt=st.chat_input("Ask your question...")
+user_prompt=st.chat_input("Ask your question...")
 
-if prompt:
+if user_prompt:
 
     # Save User Message
 
@@ -111,7 +104,7 @@ if prompt:
 
         {
             "role":"user",
-            "content":prompt
+            "content":user_prompt
         }
 
     )
@@ -120,7 +113,7 @@ if prompt:
 
     with st.chat_message("user"):
 
-        st.markdown(prompt)
+        st.markdown(user_prompt)
 
     # Assistant
 
@@ -128,7 +121,7 @@ if prompt:
 
         with st.spinner("Thinking..."):
 
-            answer,sources=ask_question(prompt)
+            answer,sources=ask_question(user_prompt)
 
         # Typing Effect
 

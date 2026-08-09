@@ -1,16 +1,10 @@
 import os
-from dotenv import load_dotenv
 
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
-# ==========================================================
-# Load Environment Variables
-# ==========================================================
-
-load_dotenv()
 
 # ==========================================================
 # Folder Paths
@@ -18,7 +12,7 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DATA_FOLDER = os.path.join(BASE_DIR, "Data")      # Change to "data" if needed
+DATA_FOLDER = os.path.join(BASE_DIR, "Data")      
 VECTOR_DB_FOLDER = os.path.join(BASE_DIR, "faiss_index")
 
 # ==========================================================
